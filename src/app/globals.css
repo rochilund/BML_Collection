@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/*
+ * TOKENS DE MARCA — BML Collection Services
+ * Fuente: Brand Assets/Guia de Colores.png y Brand Assets/Tipografias.docx
+ *
+ * Para cambiar un color o una fuente en todo el sitio, se cambia acá.
+ * Se borra la paleta por defecto de Tailwind para que solo se puedan usar
+ * los colores de la guía de marca.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-red: #a60303; /* Principal */
+  --color-orange: #f24405; /* Secundario: solo títulos grandes y decoración (contraste 3,7:1 sobre blanco) */
+  --color-grafito: #232323; /* Acompañante: texto principal y fondos oscuros */
+  --color-grafito-soft: #353333; /* Acompañante: texto secundario */
+  --color-light-grey: #f2f2f2; /* Acompañante: fondos de sección y tarjetas */
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* Stack Sans Headline (títulos) e Instrument Sans (subtítulos y texto) */
+  --font-headline: var(--font-stack-sans-headline), system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+
+  /* H1: 80pt en escritorio según la guía */
+  --text-display: 5rem;
+  --text-display--line-height: 1.05;
+
+  /* H2: +2 de interletra (unidades de diseño = milésimas de em) */
+  --tracking-h2: 0.002em;
+}
+
+/* Degradé de marca: naranja → rojo (barra de la guía de colores) */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(90deg, var(--color-orange), var(--color-red));
+}
+
+/* Fondo radial de los recursos gráficos: centro naranja, bordes rojos */
+@utility bg-brand-radial {
+  background-image: radial-gradient(circle at center, var(--color-orange) 0%, var(--color-red) 75%);
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-red);
+  }
+
+  /* En fondos oscuros o rojos el contorno de foco pasa a blanco */
+  .theme-dark {
+    --focus-ring: var(--color-white);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Deja lugar al header fijo cuando se navega a un ancla (#cotizacion) */
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-grafito);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-headline);
+  }
+
+  h2 {
+    letter-spacing: var(--tracking-h2);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
