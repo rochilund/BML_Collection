@@ -11,6 +11,7 @@ import { ClientLogos } from "@/components/sections/ClientLogos";
 import { HowWeWork } from "@/components/sections/HowWeWork";
 import { IconCards } from "@/components/sections/IconCards";
 import { Memberships } from "@/components/sections/Memberships";
+import { CountUp } from "@/components/motion/CountUp";
 import { QuoteSection } from "@/components/sections/QuoteSection";
 import { about, clients, services, valueProposition } from "@/content/company";
 import { QUOTE_ANCHOR, ui } from "@/content/site";
@@ -29,13 +30,13 @@ export default function HomePage() {
         <Container className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             {/* Etiqueta indicada por el cliente */}
-            <Eyebrow>Gestión de Cobranzas &amp; Contact Center</Eyebrow>
-            <h1 className="mt-6 text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl xl:text-display">
+            <Eyebrow className="animate-hero-in motion-reduce:animate-none">Gestión de Cobranzas &amp; Contact Center</Eyebrow>
+            <h1 className="animate-hero-in motion-reduce:animate-none mt-6 text-5xl [animation-delay:120ms] font-normal leading-[1.05] tracking-tight sm:text-6xl xl:text-display">
               {/* Claim indicado por el cliente */}
               Recuperamos más. <GradientText>Cuidamos cada vínculo.</GradientText>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-grafito-soft">{about.heroIntro}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <p className="animate-hero-in motion-reduce:animate-none mt-6 max-w-xl text-lg text-grafito-soft [animation-delay:240ms]">{about.heroIntro}</p>
+            <div className="animate-hero-in motion-reduce:animate-none mt-9 flex flex-wrap gap-3 [animation-delay:360ms]">
               <ButtonLink href={QUOTE_ANCHOR}>
                 {ui.quoteCta} <ArrowUpRight size={18} aria-hidden="true" />
               </ButtonLink>
@@ -47,7 +48,7 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl shadow-grafito/10 lg:aspect-[4/5]">
+            <div className="relative aspect-[4/3] animate-hero-image overflow-hidden rounded-3xl shadow-xl shadow-grafito/10 motion-reduce:animate-none lg:aspect-[4/5]">
               <Image
                 src="/images/inicio-equipo-contact-center.webp"
                 alt="Equipo de BML trabajando con auriculares en el contact center, frente a sus computadoras"
@@ -64,14 +65,17 @@ export default function HomePage() {
       {/* ---------- Quiénes somos (resumen) ---------- */}
       <section aria-labelledby="quienes-titulo" className="relative">
         <Container className="-mt-24 lg:-mt-28">
-          <div className="rounded-3xl bg-white p-8 shadow-[0_20px_60px_-20px_rgb(35_35_35/0.18)] sm:p-12 lg:p-14">
+          <div data-reveal className="rounded-3xl bg-white p-8 shadow-[0_20px_60px_-20px_rgb(35_35_35/0.18)] sm:p-12 lg:p-14">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
               <div className="min-w-0 lg:col-span-6">
                 <Eyebrow>Quiénes somos</Eyebrow>
                 {/* Título indicado por el cliente */}
                 <h2 id="quienes-titulo" className="mt-5 flex items-center gap-3 font-headline sm:gap-5">
                   <span className="text-7xl font-normal leading-[0.85] tracking-tight sm:text-[9rem]">
-                    <GradientText>+45</GradientText>
+                    {/* Cuenta de 0 a 45 al aparecer */}
+                    <GradientText>
+                      <CountUp to={45} prefix="+" />
+                    </GradientText>
                   </span>
                   <span className="flex flex-col">
                     <span className="text-3xl font-medium leading-none sm:text-5xl">
@@ -87,9 +91,10 @@ export default function HomePage() {
               <div className="space-y-4 text-grafito-soft lg:col-span-6">
                 <p>{about.paragraphs[0]}</p>
                 <p>{about.paragraphs[1]}</p>
-                <Link href="/quienes-somos" className="inline-flex items-center gap-2 pt-2 font-semibold text-red hover:underline">
+                <Link href="/quienes-somos" className="group inline-flex items-center gap-2 pt-2 font-semibold text-red hover:underline">
                   {/* TEXTO NUEVO */}
-                  Conocé más sobre nosotros <ArrowRight size={18} aria-hidden="true" />
+                  Conocé más sobre nosotros{" "}
+                  <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
@@ -103,7 +108,7 @@ export default function HomePage() {
       {/* ---------- Clientes ---------- */}
       <section aria-labelledby="clientes-titulo" className="pt-20 lg:pt-28">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
+          <div data-reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow className="justify-center">{clients.title}</Eyebrow>
             {/* Jerarquía indicada por el cliente: la frase de sectores como título (mismo tamaño que
                 "Somos miembros de", con "Trabajamos" en rojo) y "Confían en nosotros" debajo */}
@@ -122,7 +127,7 @@ export default function HomePage() {
       {/* ---------- Propuesta de valor ---------- */}
       <section aria-labelledby="propuesta-titulo" className="py-20 lg:py-28">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
+          <div data-reveal className="mx-auto max-w-2xl text-center">
             <Eyebrow className="justify-center">{valueProposition.title}</Eyebrow>
             <h2 id="propuesta-titulo" className="mt-5 text-3xl font-medium sm:text-4xl lg:text-5xl">
               {/* TEXTO NUEVO */}
@@ -140,7 +145,7 @@ export default function HomePage() {
       {/* id="servicios": destino del botón del hero y de "Servicios" en el menú */}
       <section id="servicios" aria-labelledby="servicios-titulo" className="bg-light-grey py-20 lg:py-28">
         <Container>
-          <div className="max-w-2xl">
+          <div data-reveal className="max-w-2xl">
             <Eyebrow>{services.title}</Eyebrow>
             <h2 id="servicios-titulo" className="mt-5 text-3xl font-medium sm:text-4xl lg:text-5xl">
               {/* Título indicado por el cliente */}
@@ -149,15 +154,20 @@ export default function HomePage() {
           </div>
 
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {services.items.map((service) => (
-              <li key={service.slug} className="flex flex-col overflow-hidden rounded-3xl bg-white">
-                <div className="relative aspect-[4/3]">
+            {services.items.map((service, i) => (
+              <li
+                key={service.slug}
+                data-reveal
+                data-reveal-delay={i * 100}
+                className="group flex flex-col overflow-hidden rounded-3xl bg-white transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-grafito/10"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={service.image.src}
                     alt={service.image.alt}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex-1 p-7">

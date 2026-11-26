@@ -10,7 +10,7 @@ export function QuoteSection() {
   return (
     <section id="cotizacion" aria-labelledby="cotizacion-titulo" className="py-20 lg:py-28">
       <Container>
-        <div className="grid gap-10 rounded-3xl bg-red p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
+        <div data-reveal className="grid gap-10 rounded-3xl bg-red p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
           <div className="theme-dark text-white lg:col-span-5 lg:py-4">
             {/* TEXTO NUEVO */}
             <Eyebrow light>Hablemos</Eyebrow>

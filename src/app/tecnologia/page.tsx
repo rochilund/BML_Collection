@@ -38,7 +38,7 @@ export default function TecnologiaPage() {
         />
         <Container className="relative">
           {/* Título indicado por el cliente */}
-          <h2 id="tecnologia-grilla-titulo" className="max-w-4xl text-3xl font-medium sm:text-4xl">
+          <h2 id="tecnologia-grilla-titulo" data-reveal className="max-w-4xl text-3xl font-medium sm:text-4xl">
             <span className="text-red">Datos, canales y reportes integrados</span> para decidir mejor y actuar más rápido en
             cada gestión.
           </h2>
@@ -48,7 +48,9 @@ export default function TecnologiaPage() {
             {technology.items.map((item, i) => (
               <li
                 key={item.number}
-                className={`flex gap-6 rounded-3xl border border-grafito/10 bg-white p-6 sm:p-8 ${
+                data-reveal
+                data-reveal-delay={(i % 2) * 120}
+                className={`flex gap-6 rounded-3xl border border-grafito/10 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-red/20 hover:shadow-xl hover:shadow-grafito/10 sm:p-8 ${
                   i === technology.items.length - 1 ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]" : ""
                 }`}
               >

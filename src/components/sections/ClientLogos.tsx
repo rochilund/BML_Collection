@@ -5,8 +5,13 @@ import { clients } from "@/content/company";
 export function ClientLogos() {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-      {clients.logos.map((logo) => (
-        <li key={logo.name} className="flex h-24 items-center justify-center rounded-2xl border border-grafito/10 bg-white px-6 sm:h-28">
+      {clients.logos.map((logo, i) => (
+        <li
+          key={logo.name}
+          data-reveal
+          data-reveal-delay={i * 60}
+          className="flex h-24 items-center justify-center rounded-2xl border border-grafito/10 bg-white px-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-grafito/10 sm:h-28"
+        >
           <Image
             src={logo.src}
             alt={`Logo de ${logo.name}`}

@@ -11,7 +11,9 @@ export function IconCards({ items }: { items: IconItem[] }) {
       {items.map((item, i) => (
         <li
           key={item.title}
-          className={`rounded-3xl bg-light-grey p-8 lg:col-span-2 ${
+          data-reveal
+          data-reveal-delay={i * 100}
+          className={`rounded-3xl bg-light-grey p-8 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-grafito/10 lg:col-span-2 ${
             items.length === 5 && i === 3 ? "lg:col-start-2" : ""
           } ${
             items.length === 5 && i === 4

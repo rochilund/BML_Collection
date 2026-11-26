@@ -7,7 +7,7 @@ export function Memberships() {
   return (
     <section aria-labelledby="membresias-titulo" className="pt-16 lg:pt-20">
       <Container>
-        <div className="relative flex flex-col items-center gap-8 overflow-hidden rounded-3xl border border-grafito/10 p-8 text-center sm:flex-row sm:justify-center sm:gap-20 sm:p-12 sm:text-left">
+        <div data-reveal className="relative flex flex-col items-center gap-8 overflow-hidden rounded-3xl border border-grafito/10 p-8 text-center sm:flex-row sm:justify-center sm:gap-20 sm:p-12 sm:text-left">
           {/* Trama de rayos de la diseñadora (Brand Assets > Miselanias & Shapes > Asset 5) */}
           <Image
             src="/brand/trama-rayos.png"

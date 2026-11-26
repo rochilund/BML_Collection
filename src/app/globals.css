@@ -29,6 +29,24 @@
 
   /* H2: +2 de interletra (unidades de diseño = milésimas de em) */
   --tracking-h2: 0.002em;
+
+  /* Animaciones de entrada del encabezado (clases animate-hero-in y animate-hero-image) */
+  --animate-hero-in: hero-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-hero-image: hero-image 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  @keyframes hero-image {
+    from {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+  }
 }
 
 /* Degradé de marca: naranja → rojo (barra de la guía de colores) */
@@ -85,5 +103,45 @@
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+}
+
+/*
+ * ANIMACIÓN AL HACER SCROLL
+ * Los elementos con data-reveal aparecen suavemente cuando entran en pantalla (ver ScrollReveal.tsx).
+ * Solo se ocultan si JavaScript está activo (clase js-reveal en <html>), así nunca queda contenido invisible.
+ *   data-reveal        → sube y aparece
+ *   data-reveal="zoom" → crece levemente y aparece
+ *   data-reveal="line" → la línea se dibuja de izquierda a derecha
+ */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js-reveal [data-reveal="zoom"] {
+  transform: scale(0.94);
+}
+
+.js-reveal [data-reveal="line"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

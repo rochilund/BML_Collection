@@ -3,6 +3,7 @@ import { Instrument_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -36,8 +37,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-AR" className={`${instrumentSans.variable} ${stackSansHeadline.variable}`}>
+    // suppressHydrationWarning: el script de abajo agrega la clase js-reveal antes de que cargue React
+    <html lang="es-AR" className={`${instrumentSans.variable} ${stackSansHeadline.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Activa las animaciones al hacer scroll solo si hay JavaScript (si no, todo se ve igual, sin animar) */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-reveal')" }} />
+      </head>
       <body>
+        <ScrollReveal />
         <Header />
         <main id="contenido">{children}</main>
         <Footer />

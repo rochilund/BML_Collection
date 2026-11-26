@@ -32,7 +32,7 @@ export function PageHero({
           <Image src="/brand/fondos/fondo-rojo-textura.webp" alt="" fill priority sizes="100vw" className="object-cover" />
           <div aria-hidden="true" className="absolute inset-0 bg-red/40" />
           {sideImage && (
-            <div className="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
+            <div className="absolute inset-y-0 right-0 hidden w-1/2 animate-hero-image motion-reduce:animate-none lg:block">
               <Image src={sideImage.src} alt={sideImage.alt} fill priority sizes="50vw" className="object-cover object-[70%_center]" />
               {/* Difuminado hacia el rojo del fondo (#ab1010 = textura + capa roja) */}
               <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-[#ab1010] via-[#ab1010]/40 via-35% to-transparent" />
@@ -50,17 +50,22 @@ export function PageHero({
       <Container className={`relative grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12`}>
         {/* Sin bajada al costado, el título usa todo el ancho */}
         <div className={children ? "lg:col-span-7" : sideImage ? "lg:col-span-7" : "lg:col-span-12"}>
-          {eyebrow && <Eyebrow light={brand}>{eyebrow}</Eyebrow>}
-          <h1 className={`${eyebrow ? "mt-6" : ""} text-4xl font-normal leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}>
+          {/* Entrada animada: etiqueta, título y bajada aparecen escalonados */}
+          {eyebrow && (
+            <Eyebrow light={brand} className="animate-hero-in motion-reduce:animate-none">
+              {eyebrow}
+            </Eyebrow>
+          )}
+          <h1 className={`animate-hero-in motion-reduce:animate-none ${eyebrow ? "mt-6" : ""} text-4xl [animation-delay:120ms] font-normal leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl`}>
             {title}
           </h1>
         </div>
         {children && (
-          <div className={`space-y-4 text-lg lg:col-span-5 ${brand ? "text-white" : "text-grafito-soft"}`}>{children}</div>
+          <div className={`animate-hero-in motion-reduce:animate-none space-y-4 text-lg [animation-delay:240ms] lg:col-span-5 ${brand ? "text-white" : "text-grafito-soft"}`}>{children}</div>
         )}
         {/* En celular la foto va debajo del título */}
         {sideImage && (
-          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl lg:hidden">
+          <div className="relative aspect-[16/9] animate-hero-in motion-reduce:animate-none overflow-hidden rounded-3xl [animation-delay:240ms] lg:hidden">
             <Image src={sideImage.src} alt="" fill sizes="100vw" className="object-cover object-[70%_center]" />
           </div>
         )}

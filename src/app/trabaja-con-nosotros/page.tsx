@@ -32,7 +32,7 @@ export default function TrabajaConNosotrosPage() {
       {/* Esta página no lleva "Hablemos": tiene su propio formulario y dos seguidos confunden */}
       <section aria-labelledby="postulacion-titulo" className="py-20 lg:py-28">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
+          <div data-reveal className="lg:col-span-4">
             {/* TEXTO NUEVO */}
             <Eyebrow>Postulación</Eyebrow>
             <h2 id="postulacion-titulo" className="mt-5 text-3xl font-medium sm:text-4xl">
@@ -40,7 +40,7 @@ export default function TrabajaConNosotrosPage() {
               Dejanos tu CV
             </h2>
           </div>
-          <div className="rounded-3xl border border-grafito/10 p-6 sm:p-10 lg:col-span-8">
+          <div data-reveal data-reveal-delay={150} className="rounded-3xl border border-grafito/10 p-6 sm:p-10 lg:col-span-8">
             <ApplicationForm />
           </div>
         </Container>

@@ -31,12 +31,21 @@ export default function QuienesSomosPage() {
       <section aria-label="Misión y visión" className="py-20 lg:py-28">
         {/* Etiqueta debajo del banner (indicado por el cliente) */}
         <Container className="mb-12 flex items-center justify-between gap-6">
-          <Eyebrow>Quiénes somos</Eyebrow>
+          {/* data-reveal: aparición suave al hacer scroll (ver ScrollReveal.tsx) */}
+          <div data-reveal>
+            <Eyebrow>Quiénes somos</Eyebrow>
+          </div>
           {/* Etiqueta sin relleno indicada por el cliente */}
-          <p className="rounded-full border-2 border-red px-6 py-2 font-headline text-xl font-medium text-red sm:text-2xl">Desde 1980</p>
+          <p
+            data-reveal="zoom"
+            data-reveal-delay={150}
+            className="rounded-full border-2 border-red px-6 py-2 font-headline text-xl font-medium text-red sm:text-2xl"
+          >
+            Desde 1980
+          </p>
         </Container>
         <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="relative aspect-[480/429] overflow-hidden rounded-3xl lg:col-span-5">
+          <div data-reveal="zoom" className="relative aspect-[480/429] overflow-hidden rounded-3xl lg:col-span-5">
             <Image
               src="/images/como-trabajamos-equipo.webp"
               alt="Integrantes del equipo de BML planificando con notas adhesivas sobre un ventanal"
@@ -46,10 +55,10 @@ export default function QuienesSomosPage() {
             />
           </div>
           <div className="divide-y divide-grafito/15 lg:col-span-7">
-            {[mission, vision].map((item) => (
-              <article key={item.title} className="py-10 first:pt-0 last:pb-0">
+            {[mission, vision].map((item, i) => (
+              <article key={item.title} data-reveal data-reveal-delay={150 + i * 150} className="py-10 first:pt-0 last:pb-0">
                 <h2 className="text-5xl font-medium text-red sm:text-6xl">{item.title}</h2>
-                <span aria-hidden="true" className="mt-5 block h-1 w-14 rounded-full bg-linear-to-r from-red to-orange" />
+                <span aria-hidden="true" data-reveal="line" className="mt-5 block h-1 w-14 rounded-full bg-linear-to-r from-red to-orange" />
                 <p className="mt-8 text-lg leading-relaxed text-grafito-soft">{item.text}</p>
               </article>
             ))}
@@ -60,12 +69,14 @@ export default function QuienesSomosPage() {
       {/* ---------- Valores: lista simple con ícono chico (distinta de la propuesta de valor de Inicio) ---------- */}
       <section aria-labelledby="valores-titulo" className="pb-20 lg:pb-28">
         <Container>
-          <Eyebrow as="h2" id="valores-titulo">
-            {values.title}
-          </Eyebrow>
+          <div data-reveal>
+            <Eyebrow as="h2" id="valores-titulo">
+              {values.title}
+            </Eyebrow>
+          </div>
           <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-            {values.items.map((item) => (
-              <li key={item.title} className="border-t border-grafito/15 pt-6">
+            {values.items.map((item, i) => (
+              <li key={item.title} data-reveal data-reveal-delay={i * 100} className="border-t border-grafito/15 pt-6">
                 {item.icon ? (
                   <item.icon
                     aria-hidden="true"
@@ -87,7 +98,7 @@ export default function QuienesSomosPage() {
       {/* ---------- Equipo directivo ---------- */}
       <section aria-labelledby="equipo-titulo" className="bg-light-grey py-20 lg:py-28">
         <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-3xl lg:col-span-7">
+          <div data-reveal="zoom" className="relative aspect-[3/2] overflow-hidden rounded-3xl lg:col-span-7">
             <Image
               src="/images/equipo-directivo.webp"
               alt="Silvina Barbosa Moyano y Fernando Muttini, equipo directivo de BML Collection Services, en un coloquio anual del sector"
@@ -96,7 +107,7 @@ export default function QuienesSomosPage() {
               className="object-cover object-[40%_center]"
             />
           </div>
-          <div className="lg:col-span-5">
+          <div data-reveal data-reveal-delay={150} className="lg:col-span-5">
             {/* TEXTO NUEVO */}
             <Eyebrow>Liderazgo</Eyebrow>
             <h2 id="equipo-titulo" className="mt-5 text-3xl font-medium sm:text-4xl lg:text-5xl">
