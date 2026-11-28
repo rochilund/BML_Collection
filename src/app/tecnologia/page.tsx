@@ -5,7 +5,8 @@ import { PageHero } from "@/components/sections/PageHero";
 import { technology } from "@/content/company";
 
 export const metadata: Metadata = {
-  title: "Tecnología",
+  // Title completo (ver la regla en src/app/layout.tsx)
+  title: "Tecnología | BML Collection Services",
   description:
     "Análisis de datos, trazabilidad y reportes en tiempo real, gestión omnicanal integrada, marketing digital y autogestión, y una plataforma escalable en la nube.",
 };

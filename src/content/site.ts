@@ -3,9 +3,12 @@
  * Fuente: Contenido/BML Collection Services.docx (salvo lo marcado como TEXTO NUEVO).
  */
 
+import { SITE_URL } from "@/config/site-url";
+
 export const site = {
   name: "BML Collection Services",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Dominio definitivo: se define en src/config/site-url.ts
+  url: SITE_URL,
   description:
     "Somos una empresa argentina especializada en gestión de cobranzas y contact center. Hace más de 45 años acompañamos a compañías líderes con soluciones integrales en gestión de carteras y recaudación.",
   email: "contacto@bmlcollection.com",

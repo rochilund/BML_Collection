@@ -6,7 +6,8 @@ import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { PageHero } from "@/components/sections/PageHero";
 
 export const metadata: Metadata = {
-  title: "Trabajá con nosotros",
+  // Title completo (ver la regla en src/app/layout.tsx)
+  title: "Trabajá con nosotros | BML Collection Services",
   description: "Sumate al equipo de BML Collection Services. Dejanos tus datos y tu CV para futuras búsquedas.",
 };
 

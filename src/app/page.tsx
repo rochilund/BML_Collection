@@ -17,7 +17,8 @@ import { about, clients, services, valueProposition } from "@/content/company";
 import { QUOTE_ANCHOR, ui } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "BML Collection Services | Gestión de cobranzas y recupero de carteras" },
+  // Title completo (ver la regla en src/app/layout.tsx)
+  title: "Empresa de cobranzas en Argentina | BML Collection Services",
   description:
     "Soluciones integrales de gestión y recaudación adaptadas a cada empresa. Desde 1980, especialistas en cobranzas extrajudiciales y judiciales de carteras en mora.",
 };

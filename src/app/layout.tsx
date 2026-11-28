@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationSchema } from "@/lib/schema";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -24,10 +26,16 @@ const stackSansHeadline = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: site.name,
-    template: `%s | ${site.name}`,
-  },
+  /*
+   * REGLA DE TITLES
+   * - Cada página escribe su title completo, tal cual lo va a ver Google.
+   * - Nada se agrega automáticamente: no hay plantilla ni sufijo automático.
+   *   Si una página quiere " | BML Collection Services" o " | BML", lo escribe ella.
+   * - El nombre de la empresa no se repite dentro de un mismo title.
+   * - Referencia: 60 caracteres como máximo, contando todo.
+   * Este title solo se usa si una página no declara el suyo.
+   */
+  title: site.name,
   description: site.description,
 };
 
@@ -44,6 +52,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-reveal')" }} />
       </head>
       <body>
+        {/* Schema de la empresa: en todas las páginas */}
+        <JsonLd data={organizationSchema} />
         <ScrollReveal />
         <Header />
         <main id="contenido">{children}</main>

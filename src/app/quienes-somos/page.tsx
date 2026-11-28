@@ -7,7 +7,8 @@ import { PageHero } from "@/components/sections/PageHero";
 import { about, mission, values, vision } from "@/content/company";
 
 export const metadata: Metadata = {
-  title: "Quiénes somos",
+  // Title completo (ver la regla en src/app/layout.tsx)
+  title: "Quiénes somos | BML Collection Services",
   description:
     "Desde 1980 brindamos soluciones integrales de gestión y recaudación. Conocé nuestra misión, visión, valores y equipo directivo.",
 };
