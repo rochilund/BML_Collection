@@ -55,7 +55,7 @@ function PointCard({ point }: { point: BlockPoint }) {
 }
 
 /**
- * Bloques numerados ("01", "02"…) en naranja, sin barra.
+ * Bloques numerados ("01", "02"…) en rojo, sin barra: así se diferencian de las etapas en naranja (indicado por el cliente).
  * El texto va siempre debajo del título: nunca en la misma línea, porque tienen jerarquías distintas.
  */
 export function NumberedBlocks({ blocks }: { blocks: NumberedBlock[] }) {
@@ -63,16 +63,16 @@ export function NumberedBlocks({ blocks }: { blocks: NumberedBlock[] }) {
     <ol className="divide-y divide-grafito/10">
       {blocks.map((block, i) => (
         <li key={block.title} id={block.id} data-reveal className="grid gap-4 py-10 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-8 lg:grid-cols-[9rem_1fr]">
-          <span aria-hidden="true" className="font-headline text-5xl leading-none text-orange lg:text-6xl">
+          <span aria-hidden="true" className="font-headline text-5xl leading-none text-red lg:text-6xl">
             {String(i + 1).padStart(2, "0")}
           </span>
           <div className="max-w-3xl">
-            <h3 className="font-sans text-2xl font-semibold text-orange">{block.title}</h3>
+            <h3 className="font-sans text-2xl font-semibold text-red">{block.title}</h3>
             <p className="mt-3 text-lg text-grafito-soft">{block.text}</p>
             {block.points && (
               <>
                 {/* Separador de puntos */}
-                <span aria-hidden="true" className="mt-8 block border-t-2 border-dotted border-orange/50" />
+                <span aria-hidden="true" className="mt-8 block border-t-2 border-dotted border-red/40" />
                 <ul className="mt-8 grid gap-5 sm:grid-cols-2">
                   {block.points.map((point) => (
                     <li key={point.title}>
