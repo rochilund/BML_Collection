@@ -14,9 +14,11 @@ create table if not exists public.quotes (
   email text not null,
   phone text,
   industry text not null check (industry in (
-    'Banca y Servicios Financieros',
-    'Telecomunicaciones e Internet',
     'Energía y Servicios Públicos',
+    'Concesionarias Viales',
+    'Telecomunicaciones',
+    'Banca y Fintech',
+    'Seguridad Electrónica',
     'Otra'
   )),
   message text not null,

@@ -1,9 +1,13 @@
 import { z } from "zod";
 
+// Mismas industrias y mismo orden que el menú y las páginas de industria.
+// Si se cambian, actualizar también la regla de la columna `industry` en supabase/schema.sql.
 export const INDUSTRIES = [
-  "Banca y Servicios Financieros",
-  "Telecomunicaciones e Internet",
   "Energía y Servicios Públicos",
+  "Concesionarias Viales",
+  "Telecomunicaciones",
+  "Banca y Fintech",
+  "Seguridad Electrónica",
   "Otra",
 ] as const;
 

@@ -15,6 +15,7 @@ function isActive(pathname: string, href: string) {
 
 /** Un ítem con submenú está activo cuando se está en alguna de sus páginas. */
 function isItemActive(pathname: string, item: NavItem) {
+  if (item.activePaths?.some((p) => pathname.startsWith(p))) return true;
   return item.children?.length ? item.children.some((c) => pathname.startsWith(c.href)) : isActive(pathname, item.href);
 }
 

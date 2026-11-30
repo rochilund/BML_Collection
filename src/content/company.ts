@@ -30,7 +30,6 @@ export const clients = {
   // Versión corregida por el cliente para Inicio
   sectors: "Trabajamos para grandes empresas del sector de servicios, telecomunicaciones, banca y fintech",
   intro: "Confían en nosotros:",
-  // ADT figura en el contenido pero todavía no tenemos su logo
   logos: [
     { name: "AySA", src: "/clientes/aysa.png", width: 296, height: 300, tile: true },
     { name: "Edesur", src: "/clientes/edesur.png", width: 600, height: 139 },
@@ -40,6 +39,13 @@ export const clients = {
     { name: "Corredores Viales SA", src: "/clientes/corredores-viales.png", width: 500, height: 193, tile: true },
     { name: "Metrogas", src: "/clientes/metrogas.png", width: 600, height: 204 },
     { name: "Metroenergia", src: "/clientes/metroenergia.png", width: 226, height: 44 },
+    { name: "ADT", src: "/clientes/adt.png", width: 300, height: 300, tile: true },
+    // Telecomunicaciones, al final (indicado por el cliente)
+    { name: "Movistar", src: "/clientes/movistar.png", width: 600, height: 129 },
+    // compact: logos solo de texto y en letra gruesa, se achican para que se vean parejos con el resto
+    { name: "Personal", src: "/clientes/personal.png", width: 600, height: 139, compact: true },
+    { name: "Telecom", src: "/clientes/telecom.png", width: 546, height: 110, compact: true },
+    { name: "Telefónica", src: "/clientes/telefonica.png", width: 600, height: 144 },
   ],
 } as const;
 

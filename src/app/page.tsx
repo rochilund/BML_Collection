@@ -13,6 +13,7 @@ import { IconCards } from "@/components/sections/IconCards";
 import { Memberships } from "@/components/sections/Memberships";
 import { CountUp } from "@/components/motion/CountUp";
 import { QuoteSection } from "@/components/sections/QuoteSection";
+import { IndustryCards } from "@/components/services/IndustryCards";
 import { about, clients, servicePath, services, valueProposition } from "@/content/company";
 import { QUOTE_ANCHOR, ui } from "@/content/site";
 
@@ -194,6 +195,9 @@ export default function HomePage() {
           </ul>
         </Container>
       </section>
+
+      {/* Industrias que atendemos: destino de "Industrias" en el menú (indicado por el cliente) */}
+      <IndustryCards id="industrias" />
 
       <Certifications />
       <HowWeWork />

@@ -2,15 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { industries } from "@/content/industries";
+import { industries, industryPath } from "@/content/industries";
 
 /**
  * Industrias que atendemos: tarjetas con foto y nombre.
- * Una tarjeta enlaza solo cuando su industria tiene página (campo `href` en src/content/industries.ts).
+ * Una tarjeta enlaza solo cuando su industria tiene página (campo `published` en src/content/industries.ts).
+ * `id`: en Inicio la sección lleva id="industrias", destino de "Industrias" en el menú.
  */
-export function IndustryCards() {
+export function IndustryCards({ id, className = "" }: { id?: string; className?: string }) {
   return (
-    <section aria-labelledby="industrias-titulo" className="py-20 lg:py-28">
+    <section id={id} aria-labelledby="industrias-titulo" className={`py-20 lg:py-28 ${className}`}>
       <Container>
         <div data-reveal>
           {/* TEXTO NUEVO */}
@@ -46,8 +47,8 @@ export function IndustryCards() {
                 data-reveal-delay={i * 80}
                 className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-light-grey"
               >
-                {industry.href ? (
-                  <Link href={industry.href} className="absolute inset-0">
+                {industry.published ? (
+                  <Link href={industryPath(industry.slug)} className="absolute inset-0">
                     {card}
                   </Link>
                 ) : (

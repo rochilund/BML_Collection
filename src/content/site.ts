@@ -5,6 +5,7 @@
 
 import { SITE_URL } from "@/config/site-url";
 import { servicePath, services } from "@/content/company";
+import { publishedIndustryPaths } from "@/content/industries";
 
 export const site = {
   name: "BML Collection Services",
@@ -26,7 +27,13 @@ export const site = {
 /** Dirección completa en una línea, como figura en el contenido. */
 export const fullAddress = `${site.address.street} ${site.address.postalCode}, ${site.address.city}, ${site.address.country}.`;
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+  /** Otras rutas en las que el ítem se marca como activo */
+  activePaths?: string[];
+};
 
 /** Páginas de servicio ya publicadas, en el orden de src/content/company.ts. */
 export const serviceNav = services.items
@@ -39,6 +46,8 @@ export const mainNav: NavItem[] = [
   // Submenú simple con las páginas de servicio (indicado por el cliente).
   // Si todavía no hubiera ninguna publicada, lleva a la sección de servicios de Inicio.
   { label: "Servicios", href: "/#servicios", children: serviceNav },
+  // Sin submenú (indicado por el cliente): lleva a la sección de industrias de Inicio
+  { label: "Industrias", href: "/#industrias", activePaths: publishedIndustryPaths },
   { label: "Tecnología", href: "/tecnologia" },
   { label: "Blog y Prensa", href: "/blog" },
   { label: "Trabajá con nosotros", href: "/trabaja-con-nosotros" },
