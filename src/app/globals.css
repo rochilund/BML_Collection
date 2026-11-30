@@ -152,6 +152,34 @@
   transform: none;
 }
 
+/*
+ * ANIMACIÓN DE APERTURA (SplashIntro.tsx)
+ * La clase intro-active la pone un script del <head> solo en la primera visita de la sesión.
+ * Mientras está: se ve la capa blanca, se bloquea el scroll y se oculta el logo del header
+ * (el logo animado viaja hasta su lugar y recién ahí aparece el real).
+ */
+@property --intro-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.intro-layer {
+  display: none;
+}
+
+html.intro-active {
+  overflow: hidden;
+}
+
+html.intro-active .intro-layer {
+  display: block;
+}
+
+html.intro-active [data-header-logo] {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js-reveal [data-reveal] {
     opacity: 1;

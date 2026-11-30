@@ -83,7 +83,7 @@ export function Header() {
       </a>
 
       <Container className="flex h-20 items-center justify-between gap-6">
-        <Logo />
+        <Logo header />
 
         {/* Navegación de escritorio */}
         <nav aria-label="Navegación principal" className="hidden xl:block">

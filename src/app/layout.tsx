@@ -5,6 +5,19 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SplashIntro } from "@/components/intro/SplashIntro";
+
+/** Script del <head>: animaciones al hacer scroll + decisión de mostrar la intro (ver SplashIntro.tsx). */
+const INTRO_SCRIPT = `
+var d=document.documentElement;
+d.classList.add('js-reveal');
+try{
+  if(!sessionStorage.getItem('bml-intro-visto')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    d.classList.add('intro-active');
+    setTimeout(function(){d.classList.remove('intro-active')},8000);
+  }
+}catch(e){}
+`;
 import { organizationSchema } from "@/lib/schema";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -48,10 +61,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // suppressHydrationWarning: el script de abajo agrega la clase js-reveal antes de que cargue React
     <html lang="es-AR" className={`${instrumentSans.variable} ${stackSansHeadline.variable}`} suppressHydrationWarning>
       <head>
-        {/* Activa las animaciones al hacer scroll solo si hay JavaScript (si no, todo se ve igual, sin animar) */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-reveal')" }} />
+        {/*
+          - js-reveal: activa las animaciones al hacer scroll solo si hay JavaScript.
+          - intro-active: muestra la animación de apertura solo en la primera visita de la sesión y si no está
+            activado "reducir movimiento". Se decide acá, antes de pintar, para que no se vea la página un instante.
+            Por seguridad, la clase se quita sola a los 8 s aunque algo falle.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       </head>
       <body>
+        {/* Animación de apertura: capa por encima de todo, la página se renderiza normal por debajo */}
+        <SplashIntro />
         {/* Schema de la empresa: en todas las páginas */}
         <JsonLd data={organizationSchema} />
         <ScrollReveal />
