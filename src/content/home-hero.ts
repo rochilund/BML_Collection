@@ -25,7 +25,7 @@ export const heroTabs: HeroTab[] = [
     label: "Cobranzas",
     title: { lead: "Convertimos mora", highlight: "en recupero." },
     chips: ["Estrategias por etapa de mora", "IA y análisis de datos", "Reportes en tiempo real"],
-    cta: { label: "Conocé recupero de cartera", href: "/recupero-de-cartera" },
+    cta: { label: "Conocé más", href: "/recupero-de-cartera" },
     // Imagenes de Banco > Tab-1-reporte.jpg (elegida por el cliente)
     image: { src: "/images/hero-cobranzas.webp", alt: "Reporte de gestión de cobranzas en tiempo real" },
   },
@@ -34,7 +34,7 @@ export const heroTabs: HeroTab[] = [
     label: "Contact center",
     title: { lead: "Conversaciones que", highlight: "cuidan tu marca." },
     chips: ["Gestión omnicanal integrada", "Empatía en cada contacto", "Negociadores especializados"],
-    cta: { label: "Conocé nuestro contact center", href: "/contact-center" },
+    cta: { label: "Conocé más", href: "/contact-center" },
     // La foto que ya tenía el hero (equipo con auriculares)
     image: {
       src: "/images/inicio-hero-contact-center.webp",

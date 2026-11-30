@@ -190,13 +190,18 @@ export function HomeHero() {
                     ))}
                   </ul>
 
-                  <div className="mt-9 flex flex-wrap gap-3">
+                  {/* Dos columnas iguales: el segundo botón tiene el mismo ancho que el primero (indicado por el cliente).
+                      En celular, uno debajo del otro y a lo ancho */}
+                  <div className="mt-9 grid w-full gap-3 sm:w-fit sm:grid-cols-2">
                     {/* CTA principal: igual en las dos tabs */}
                     <ButtonLink href={QUOTE_ANCHOR}>
                       {ui.quoteCta} <ArrowUpRight size={18} aria-hidden="true" />
                     </ButtonLink>
                     <ButtonLink href={tab.cta.href} variant="outline">
                       {tab.cta.label}
+                      {/* Los dos botones dicen "Conocé más": para lectores de pantalla se aclara de qué */}
+                      <span className="sr-only"> sobre {tab.label}</span>
+                      <ArrowUpRight size={18} aria-hidden="true" />
                     </ButtonLink>
                   </div>
                 </div>
