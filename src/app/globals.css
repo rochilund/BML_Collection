@@ -16,6 +16,14 @@
   --color-grafito: #232323; /* Acompañante: texto principal y fondos oscuros */
   --color-grafito-soft: #353333; /* Acompañante: texto secundario */
   --color-light-grey: #f2f2f2; /* Acompañante: fondos de sección y tarjetas */
+
+  /*
+   * Color de acento: rojo en todo el sitio. Dentro de .accent-orange (página de Encuestas masivas,
+   * otro comprador: Marketing/CX) pasa a naranja. "accent-text" es para textos chicos: el naranja no
+   * tiene contraste suficiente en letra chica, así que ahí pasa a grafito.
+   */
+  --color-accent: var(--color-red);
+  --color-accent-text: var(--color-red);
   --color-black: #000000;
   --color-white: #ffffff;
 
@@ -62,6 +70,12 @@
 @layer base {
   :root {
     --focus-ring: var(--color-red);
+  }
+
+  /* Acento naranja en lugar de rojo (Encuestas masivas) */
+  .accent-orange {
+    --color-accent: var(--color-orange);
+    --color-accent-text: var(--color-grafito);
   }
 
   /* En fondos oscuros o rojos el contorno de foco pasa a blanco */

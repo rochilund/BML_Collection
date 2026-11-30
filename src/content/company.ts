@@ -118,31 +118,38 @@ export const valueProposition: { title: string; items: IconItem[] } = {
 
 /* ---------- Servicios ---------- */
 
-export type Service = { slug: string; title: string; text: string; image: { src: string; alt: string } };
+/**
+ * Cada servicio tiene su página en /{slug}.
+ * `published`: solo los servicios con página ya creada aparecen en el menú, el footer y los enlaces,
+ * para no enlazar nunca a una página que todavía no existe.
+ */
+export type Service = { slug: string; title: string; text: string; image: { src: string; alt: string }; published: boolean };
+
+export const servicePath = (slug: string) => `/${slug}`;
 
 export const services: { title: string; items: Service[] } = {
   title: "Nuestros servicios",
   items: [
     {
-      slug: "recupero-de-cartera",
+      slug: "recupero-de-cartera", published: true,
       title: "Recupero de cartera",
       image: { src: "/images/servicios-recupero-de-carteras.webp", alt: "Reunión de trabajo con documentos y gráficos sobre la mesa" },
       text: "Gestión de cobranzas preventiva, temprana y tardía. Diseñamos estrategias a medida adaptadas a cada cartera y según la etapa de mora.",
     },
     {
-      slug: "contact-center",
+      slug: "contact-center", published: true,
       title: "Contact Center",
       image: { src: "/images/servicios-contact-center.webp", alt: "Operadora de contact center sonriendo con auriculares" },
       text: "Estrategias omnicanal integradas y negociadores especializados en cobranza telefónica para cuando es necesario tener una conversación humana.",
     },
     {
-      slug: "gestion-judicial",
+      slug: "gestion-judicial", published: true,
       title: "Gestión Judicial",
       image: { src: "/images/servicios-gestion-judicial.webp", alt: "Apretón de manos sobre un escritorio con una balanza de la justicia" },
       text: "Equipo de abogados especializados que negocia acuerdos y, cuando hace falta, inicia las acciones judiciales.",
     },
     {
-      slug: "encuestas-masivas",
+      slug: "encuestas-masivas", published: true,
       title: "Encuestas Masivas",
       image: { src: "/images/servicios-encuestas-masivas.webp", alt: "Equipo con auriculares trabajando frente a sus computadoras" },
       text: "Diseño, ejecución y análisis de encuestas a escala — NPS, CSAT, satisfacción, estudios de mercado y tracking post-contacto.",
@@ -238,7 +245,10 @@ export const howWeWork = {
 
 /* ---------- Tecnología ---------- */
 
-export const technology: { title: string; items: (IconItem & { number: string })[] } = {
+export const technology: {
+  title: string;
+  items: (IconItem & { number: string; link?: { label: string; href: string } })[];
+} = {
   // Título indicado por el cliente
   title: "Tecnología propia para escalar tu operación",
   items: [
@@ -258,6 +268,7 @@ export const technology: { title: string; items: (IconItem & { number: string })
       number: "03",
       title: "Gestión omnicanal integrada",
       iconSrc: "/brand/iconos-rojo/telefono.png",
+      // Texto original (el cliente pidió volver a esta versión, sin enlace)
       text: "Coordinamos llamadas, SMS, email, WhatsApp, IVR y voice bot desde una misma plataforma, lo que nos permite gestionar grandes volúmenes con alta efectividad.",
     },
     {

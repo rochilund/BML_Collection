@@ -12,6 +12,33 @@ import { site } from "@/content/site";
 /** Identificador fijo de la organización, para que otros schemas la referencien. */
 export const ORGANIZATION_ID = `${site.url}/#organization`;
 
+/**
+ * Schema de un servicio: apunta a la organización por su @id, sin repetir sus datos.
+ * Uso en la página: <JsonLd data={serviceSchema({ ... })} />
+ */
+export function serviceSchema({
+  name,
+  serviceType,
+  description,
+  path,
+}: {
+  name: string;
+  serviceType: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType,
+    description,
+    url: `${site.url}${path}`,
+    provider: { "@id": ORGANIZATION_ID },
+    areaServed: { "@type": "Country", name: "Argentina" },
+  };
+}
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",

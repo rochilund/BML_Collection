@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/sections/PageHero";
 import { technology } from "@/content/company";
@@ -64,6 +66,15 @@ export default function TecnologiaPage() {
                 <div>
                   <h3 className="font-sans text-xl font-semibold text-red">{item.title}</h3>
                   <p className="mt-2 text-grafito-soft">{item.text}</p>
+                  {item.link && (
+                    <Link
+                      href={item.link.href}
+                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-red underline-offset-4 hover:underline"
+                    >
+                      {item.link.label}
+                      <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               </li>
             ))}

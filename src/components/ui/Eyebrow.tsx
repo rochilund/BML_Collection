@@ -19,10 +19,11 @@ export function Eyebrow({
     <Tag
       id={id}
       className={`flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] ${
-        light ? "text-white" : "text-red"
+        light ? "text-white" : "text-accent-text"
       } ${className}`}
     >
-      <span aria-hidden="true" className={`h-0.5 w-6 rounded-full ${light ? "bg-orange" : "bg-red"}`} />
+      {/* Rojo en todo el sitio; naranja dentro de .accent-orange (ver globals.css) */}
+      <span aria-hidden="true" className={`h-0.5 w-6 rounded-full ${light ? "bg-orange" : "bg-accent"}`} />
       {children}
     </Tag>
   );

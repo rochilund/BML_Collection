@@ -13,7 +13,7 @@ import { IconCards } from "@/components/sections/IconCards";
 import { Memberships } from "@/components/sections/Memberships";
 import { CountUp } from "@/components/motion/CountUp";
 import { QuoteSection } from "@/components/sections/QuoteSection";
-import { about, clients, services, valueProposition } from "@/content/company";
+import { about, clients, servicePath, services, valueProposition } from "@/content/company";
 import { QUOTE_ANCHOR, ui } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -51,7 +51,8 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/3] animate-hero-image overflow-hidden rounded-3xl shadow-xl shadow-grafito/10 motion-reduce:animate-none lg:aspect-[4/5]">
               <Image
-                src="/images/inicio-equipo-contact-center.webp"
+                // Foto en alta calidad (2400 px, 89 KB): Next sirve a cada pantalla una versión del tamaño justo
+                src="/images/inicio-hero-contact-center.webp"
                 alt="Equipo de BML trabajando con auriculares en el contact center, frente a sus computadoras"
                 fill
                 priority
@@ -160,7 +161,7 @@ export default function HomePage() {
                 key={service.slug}
                 data-reveal
                 data-reveal-delay={i * 100}
-                className="group flex flex-col overflow-hidden rounded-3xl bg-white transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-grafito/10"
+                className="group relative flex flex-col overflow-hidden rounded-3xl bg-white transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-grafito/10"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
@@ -172,7 +173,20 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="flex-1 p-7">
-                  <h3 className="text-xl font-semibold">{service.title}</h3>
+                  <h3 className="text-xl font-semibold">
+                    {/* Si el servicio ya tiene página, toda la tarjeta enlaza a ella (el enlace se estira sobre la tarjeta) */}
+                    {service.published ? (
+                      <Link
+                        href={servicePath(service.slug)}
+                        className="flex items-start justify-between gap-3 transition-colors after:absolute after:inset-0 group-hover:text-red"
+                      >
+                        {service.title}
+                        <ArrowUpRight size={20} strokeWidth={1.75} aria-hidden="true" className="mt-1 shrink-0 text-red" />
+                      </Link>
+                    ) : (
+                      service.title
+                    )}
+                  </h3>
                   <p className="mt-3 text-sm text-grafito-soft">{service.text}</p>
                 </div>
               </li>

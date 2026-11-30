@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Linkedin, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
-import { fullAddress, mainNav, site } from "@/content/site";
+import { fullAddress, mainNav, serviceNav, site } from "@/content/site";
 
 function FooterTitle({ children }: { children: React.ReactNode }) {
   return (
@@ -21,13 +21,13 @@ export function Footer() {
       <Container className="pb-10 pt-16 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Marca */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Logo light />
             <p className="mt-5 max-w-sm text-sm text-white/70">{site.description}</p>
           </div>
 
           {/* Navegación */}
-          <nav aria-label="Navegación del pie de página" className="lg:col-span-3">
+          <nav aria-label="Navegación del pie de página" className="lg:col-span-2">
             <FooterTitle>
               {/* TEXTO NUEVO */}
               Navegación
@@ -35,6 +35,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {mainNav.map((item) => (
                 <li key={item.href}>
+                  {/* "Servicios" lleva a la sección de Inicio; las páginas están en la columna de al lado */}
                   <Link href={item.href} className="text-white/70 transition-colors hover:text-white">
                     {item.label}
                   </Link>
@@ -42,6 +43,22 @@ export function Footer() {
               ))}
             </ul>
           </nav>
+
+          {/* Servicios: solo las páginas ya publicadas */}
+          {serviceNav.length > 0 && (
+            <nav aria-label="Servicios" className="lg:col-span-2">
+              <FooterTitle>Servicios</FooterTitle>
+              <ul className="mt-5 space-y-3 text-sm">
+                {serviceNav.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="text-white/70 transition-colors hover:text-white">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           {/* Contacto */}
           <div className="lg:col-span-3">
