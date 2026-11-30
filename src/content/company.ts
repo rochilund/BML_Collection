@@ -1,4 +1,4 @@
-import { Handshake, Heart, type LucideIcon } from "lucide-react";
+import { Heart, type LucideIcon } from "lucide-react";
 
 /**
  * Textos de la empresa que se usan en varias páginas.
@@ -176,8 +176,8 @@ export const vision = {
 } as const;
 
 /**
- * Valores: íconos rojos lisos de la diseñadora (Iconografía > Rojo). El set no tiene corazón ni manos,
- * así que para Respeto y Colaboración se usan íconos de Lucide en el mismo rojo.
+ * Valores: íconos rojos lisos de la diseñadora (Iconografía > Rojo). El set no tiene corazón ni manos:
+ * para Respeto se usa el corazón de Lucide relleno y para Colaboración un ícono propio relleno (manos.svg).
  */
 export type ValueItem = { title: string; text: string; iconSrc?: string; icon?: LucideIcon; iconFilled?: boolean };
 
@@ -197,7 +197,8 @@ export const values: { title: string; items: ValueItem[] } = {
     },
     {
       title: "Colaboración",
-      icon: Handshake,
+      // Ícono relleno propio (manos estrechadas), igual de liso que el resto (indicado por el cliente)
+      iconSrc: "/brand/iconos-rojo/manos.svg",
       text: "Trabajamos de manera articulada con nuestros clientes y equipos para alinear esfuerzos y alcanzar objetivos comunes.",
     },
     {

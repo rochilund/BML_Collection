@@ -86,7 +86,7 @@ export default function QuienesSomosPage() {
                     fill={item.iconFilled ? "currentColor" : "none"}
                   />
                 ) : (
-                  <Image src={item.iconSrc!} alt="" width={40} height={40} className="size-9 object-contain" />
+                  <Image src={item.iconSrc!} alt="" width={40} height={40} className="h-9 w-auto max-w-12 object-contain" />
                 )}
                 <h3 className="mt-4 font-sans text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-grafito-soft">{item.text}</p>
