@@ -13,7 +13,8 @@ export function IndustryHero({
   intro,
   image,
 }: {
-  eyebrow: string;
+  /** Opcional: en las páginas de industria el nombre de la industria va en la sección de desafíos, no acá */
+  eyebrow?: string;
   title: string;
   intro: string;
   image?: { src: string; alt: string };
@@ -39,10 +40,12 @@ export function IndustryHero({
 
       <Container className="relative grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <Eyebrow light className="animate-hero-in motion-reduce:animate-none">
-            {eyebrow}
-          </Eyebrow>
-          <h1 className="mt-6 animate-hero-in text-4xl font-normal leading-[1.05] tracking-tight text-balance [animation-delay:120ms] motion-reduce:animate-none sm:text-5xl lg:text-6xl">
+          {eyebrow && (
+            <Eyebrow light className="mb-6 animate-hero-in motion-reduce:animate-none">
+              {eyebrow}
+            </Eyebrow>
+          )}
+          <h1 className="animate-hero-in text-4xl font-normal leading-[1.05] tracking-tight text-balance [animation-delay:120ms] motion-reduce:animate-none sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           <p className="mt-8 max-w-2xl animate-hero-in text-lg text-white/95 [animation-delay:240ms] motion-reduce:animate-none">

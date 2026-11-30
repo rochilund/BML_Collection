@@ -26,17 +26,17 @@ export const bancaYFintech: IndustryPageContent = {
   metaDescription:
     "Empresa de cobranzas para bancos y fintech: cobranza de préstamos personales y créditos impagos con negociación telefónica, instancia judicial y reportes.",
 
+  // Nombre de la industria: etiqueta de la sección de desafíos (ya no va en el encabezado)
+  label: "Banca y Fintech",
+
   hero: {
-    eyebrow: "Banca y Fintech",
-    // Estructura común de H1 "Cobranzas para…" (indicada por el cliente). La palabra clave queda en el title y la meta description
-    title: "Cobranzas para bancos y fintech",
+    // Estructura común de H1 "Cobranzas para empresas de…" (indicada por el cliente). La palabra clave queda en el title y la meta description
+    title: "Cobranzas para empresas de banca y fintech",
     intro:
       "Gestionamos la cobranza de préstamos personales y créditos impagos de entidades financieras, con negociación telefónica e instancia judicial propia.",
   },
 
   challenges: {
-    eyebrow: "Desafíos",
-    title: "Recuperar más, cuidando la reputación",
     // Planteados como objetivos
     items: [
       {

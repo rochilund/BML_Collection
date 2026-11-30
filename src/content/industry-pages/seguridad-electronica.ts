@@ -30,17 +30,17 @@ export const seguridadElectronica: IndustryPageContent = {
   metaDescription:
     "Empresa de cobranzas para seguridad electrónica: cobranza de abonos de monitoreo para empresas de alarmas, sin empujar a la baja ni perder tus contratos.",
 
+  // Nombre de la industria: etiqueta de la sección de desafíos (ya no va en el encabezado)
+  label: "Seguridad Electrónica",
+
   hero: {
-    eyebrow: "Seguridad Electrónica",
-    // Estructura común de H1 "Cobranzas para…" (indicada por el cliente). La palabra clave queda en el title y la meta description
-    title: "Cobranzas para seguridad electrónica y monitoreo",
+    // Estructura común de H1 "Cobranzas para empresas de…" (indicada por el cliente). La palabra clave queda en el title y la meta description
+    title: "Cobranzas para empresas de seguridad electrónica y monitoreo",
     intro:
       "Gestionamos la cobranza de abonos de monitoreo para empresas de alarmas, resolviendo el pago sin empujar al abonado a la baja.",
   },
 
   challenges: {
-    eyebrow: "Desafíos",
-    title: "Cobrar el abono, cuidar el contrato",
     // Planteados como objetivos
     items: [
       {

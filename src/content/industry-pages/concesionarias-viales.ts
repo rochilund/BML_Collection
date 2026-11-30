@@ -23,18 +23,17 @@ export const concesionariasViales: IndustryPageContent = {
   metaDescription:
     "Empresa de cobranza de peajes impagos: gestión de telepeaje impago y pasadas impagas para concesionarias viales, a gran escala y con bajo costo por gestión.",
 
+  // Nombre de la industria: etiqueta de la sección de desafíos (ya no va en el encabezado)
+  label: "Concesionarias Viales",
+
   hero: {
-    eyebrow: "Concesionarias Viales",
-    // Estructura común de H1 "Cobranzas para…" (indicada por el cliente). La palabra clave queda en la bajada, el title y la meta description
-    title: "Cobranzas para concesionarias viales",
+    // Estructura común de H1 "Cobranzas para empresas de…" (indicada por el cliente). La palabra clave queda en la bajada, el title y la meta description
+    title: "Cobranzas para empresas concesionarias viales",
     // Indicado por el cliente
     intro: "Gestionamos la cobranza de peajes impagos a gran escala, con un costo por gestión a la medida de cada deuda.",
   },
 
   challenges: {
-    eyebrow: "Desafíos",
-    // Indicado por el cliente
-    title: "Cobrar peajes impagos",
     // Planteados como objetivos, no en negativo (indicado por el cliente)
     items: [
       {

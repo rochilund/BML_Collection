@@ -8,6 +8,9 @@ import { ServiceCta } from "@/components/services/ServiceCta";
 import { industries, industryPath } from "@/content/industries";
 import { serviceSchema } from "@/lib/schema";
 
+/** H2 de la sección de desafíos, igual en todas las industrias (indicado por el cliente). */
+const CHALLENGES_TITLE = "Desafíos frecuentes en el sector";
+
 /** Título del recuadro rojo de cierre, igual en todas las industrias, en dos líneas (indicado por el cliente). */
 const CTA_TITLE = (
   <>
@@ -41,8 +44,11 @@ export type IndustryPageContent = {
   metaTitle: string;
   metaDescription: string;
   schema: { name: string; serviceType: string };
-  hero: { eyebrow: string; title: string; intro: string };
-  challenges: { eyebrow: string; title: string; items: TextCard[] };
+  /** Nombre de la industria: se muestra como etiqueta de la sección de desafíos (indicado por el cliente) */
+  label: string;
+  hero: { title: string; intro: string };
+  /** El H2 de esta sección es el mismo en todas las industrias (ver CHALLENGES_TITLE). */
+  challenges: { items: TextCard[] };
   solutions: { eyebrow: string; title: string; items: TextCard[] };
   /** Bajada del recuadro rojo de cierre. El título es el mismo en todas las industrias (ver CTA_TITLE). */
   cta: { text: string };
@@ -68,17 +74,13 @@ export function IndustryPage({ page }: { page: IndustryPageContent }) {
         })}
       />
 
-      <IndustryHero
-        eyebrow={page.hero.eyebrow}
-        title={page.hero.title}
-        intro={page.hero.intro}
-        image={industry?.heroImage}
-      />
+      {/* Sin etiqueta en el encabezado: el nombre de la industria va como etiqueta de los desafíos */}
+      <IndustryHero title={page.hero.title} intro={page.hero.intro} image={industry?.heroImage} />
 
       {/* ---------- Desafíos de la industria ---------- */}
       <section aria-labelledby="desafios-titulo" className="py-20 lg:py-28">
         <Container>
-          <SectionHeading id="desafios-titulo" eyebrow={page.challenges.eyebrow} title={page.challenges.title} />
+          <SectionHeading id="desafios-titulo" eyebrow={page.label} title={CHALLENGES_TITLE} />
           <div className="mt-12">
             <TextCards items={page.challenges.items} variant="grey" />
           </div>

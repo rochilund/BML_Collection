@@ -26,17 +26,17 @@ export const telecomunicaciones: IndustryPageContent = {
   metaDescription:
     "Agencia de cobranzas para telecomunicaciones: cobranza de abonos impagos para operadores y servicios por suscripción, sin perder clientes en cada gestión.",
 
+  // Nombre de la industria: etiqueta de la sección de desafíos (ya no va en el encabezado)
+  label: "Telecomunicaciones",
+
   hero: {
-    eyebrow: "Telecomunicaciones",
-    // Estructura común de H1 "Cobranzas para…" (indicada por el cliente). La palabra clave queda en el title y la meta description
-    title: "Cobranzas para telecomunicaciones",
+    // Estructura común de H1 "Cobranzas para empresas de…" (indicada por el cliente). La palabra clave queda en el title y la meta description
+    title: "Cobranzas para empresas de telecomunicaciones",
     intro:
       "Gestionamos la cobranza de abonos impagos de operadores y servicios por suscripción, sin perder clientes en el camino.",
   },
 
   challenges: {
-    eyebrow: "Desafíos",
-    title: "Cobrar sin perder clientes",
     // Planteados como objetivos, no en negativo (indicado por el cliente)
     items: [
       {

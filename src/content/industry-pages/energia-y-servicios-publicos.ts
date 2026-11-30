@@ -23,17 +23,17 @@ export const energiaYServiciosPublicos: IndustryPageContent = {
   metaDescription:
     "Empresa de cobranzas para servicios públicos: gestión de facturas impagas para distribuidoras de energía, agua y gas, cuidando el vínculo con cada usuario.",
 
+  // Nombre de la industria: etiqueta de la sección de desafíos (ya no va en el encabezado)
+  label: "Energía y Servicios Públicos",
+
   hero: {
-    eyebrow: "Energía y Servicios Públicos",
-    // Estructura común de H1 "Cobranzas para…" (indicada por el cliente). La palabra clave queda en el title y la meta description
-    title: "Cobranzas para servicios públicos",
+    // Estructura común de H1 "Cobranzas para empresas de…" (indicada por el cliente). La palabra clave queda en el title y la meta description
+    title: "Cobranzas para empresas de servicios públicos",
     intro:
       "Gestionamos la cobranza de facturas impagas de distribuidoras de energía, agua y gas, con un trato cuidado y cada contacto registrado.",
   },
 
   challenges: {
-    eyebrow: "Desafíos",
-    title: "Cobrar un servicio esencial",
     // Planteados como objetivos, no en negativo (indicado por el cliente)
     items: [
       {
