@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GradientText } from "@/components/ui/GradientText";
@@ -13,9 +12,9 @@ import { IconCards } from "@/components/sections/IconCards";
 import { Memberships } from "@/components/sections/Memberships";
 import { CountUp } from "@/components/motion/CountUp";
 import { QuoteSection } from "@/components/sections/QuoteSection";
+import { HomeHero } from "@/components/sections/HomeHero";
 import { IndustryCards } from "@/components/services/IndustryCards";
 import { about, clients, servicePath, services, valueProposition } from "@/content/company";
-import { QUOTE_ANCHOR, ui } from "@/content/site";
 
 export const metadata: Metadata = {
   // Title completo (ver la regla en src/app/layout.tsx)
@@ -27,43 +26,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* ---------- Hero ---------- */}
-      <section className="bg-light-grey pb-36 pt-14 lg:pb-44 lg:pt-20">
-        <Container className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            {/* Etiqueta indicada por el cliente */}
-            <Eyebrow className="animate-hero-in motion-reduce:animate-none">Gestión de Cobranzas &amp; Contact Center</Eyebrow>
-            <h1 className="animate-hero-in motion-reduce:animate-none mt-6 text-5xl [animation-delay:120ms] font-normal leading-[1.05] tracking-tight sm:text-6xl xl:text-display">
-              {/* Claim indicado por el cliente */}
-              Recuperamos más. <GradientText>Cuidamos cada vínculo.</GradientText>
-            </h1>
-            <p className="animate-hero-in motion-reduce:animate-none mt-6 max-w-xl text-lg text-grafito-soft [animation-delay:240ms]">{about.heroIntro}</p>
-            <div className="animate-hero-in motion-reduce:animate-none mt-9 flex flex-wrap gap-3 [animation-delay:360ms]">
-              <ButtonLink href={QUOTE_ANCHOR}>
-                {ui.quoteCta} <ArrowUpRight size={18} aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink href="#servicios" variant="outline">
-                {/* Texto indicado por el cliente */}
-                Conocé nuestros servicios
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] animate-hero-image overflow-hidden rounded-3xl shadow-xl shadow-grafito/10 motion-reduce:animate-none lg:aspect-[4/5]">
-              <Image
-                // Foto en alta calidad (2400 px, 89 KB): Next sirve a cada pantalla una versión del tamaño justo
-                src="/images/inicio-hero-contact-center.webp"
-                alt="Equipo de BML trabajando con auriculares en el contact center, frente a sus computadoras"
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover object-[60%_center]"
-              />
-            </div>
-          </div>
-        </Container>
-      </section>
+      {/* ---------- Hero con dos tabs: Cobranzas y Contact center (textos en src/content/home-hero.ts) ---------- */}
+      <HomeHero />
 
       {/* ---------- Quiénes somos (resumen) ---------- */}
       <section aria-labelledby="quienes-titulo" className="relative">

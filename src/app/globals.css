@@ -152,6 +152,16 @@
   transform: none;
 }
 
+/* Hero de Inicio: línea de progreso de la tab activa (HomeHero.tsx) */
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /*
  * ANIMACIÓN DE APERTURA (SplashIntro.tsx)
  * La clase intro-active la pone un script del <head> solo en la primera visita de la sesión.
