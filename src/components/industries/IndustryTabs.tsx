@@ -11,7 +11,7 @@ export function IndustryTabs({ current }: { current: string }) {
   const items = industries.filter((i) => i.published);
 
   return (
-    <section aria-labelledby="otras-industrias-titulo" className="border-t border-grafito/10 pt-16 lg:pt-20">
+    <section aria-labelledby="otras-industrias-titulo" className="border-t border-grafito/10 py-16 lg:py-20">
       <Container>
         <h2 id="otras-industrias-titulo" data-reveal className="text-2xl font-medium sm:text-3xl">
           {/* TEXTO NUEVO */}

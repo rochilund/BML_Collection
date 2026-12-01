@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Faq } from "@/components/services/Faq";
 import { IndustryCards } from "@/components/services/IndustryCards";
 import { NumberedBlocks } from "@/components/services/NumberedBlocks";
-import { ServiceCta } from "@/components/services/ServiceCta";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { StepSequence } from "@/components/services/StepSequence";
 import { servicePath, services } from "@/content/company";
@@ -130,7 +129,6 @@ export default function RecuperoDeCarteraPage() {
 
       <IndustryCards />
       <Faq items={page.faq} />
-      <ServiceCta title={page.cta.title} text={page.cta.text} />
     </>
   );
 }

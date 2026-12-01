@@ -9,7 +9,6 @@ import { Faq } from "@/components/services/Faq";
 import { FeatureCards } from "@/components/services/FeatureCards";
 import { IndustryCards } from "@/components/services/IndustryCards";
 import { SectionHeading } from "@/components/services/SectionHeading";
-import { ServiceCta } from "@/components/services/ServiceCta";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { certification, servicePath } from "@/content/company";
 import { contactCenter as page } from "@/content/service-pages/contact-center";
@@ -117,7 +116,6 @@ export default function ContactCenterPage() {
 
       <IndustryCards />
       <Faq items={page.faq} />
-      <ServiceCta title={page.cta.title} text={page.cta.text} />
     </>
   );
 }

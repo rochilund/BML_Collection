@@ -4,7 +4,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Faq } from "@/components/services/Faq";
 import { IndustryCards } from "@/components/services/IndustryCards";
 import { SectionHeading } from "@/components/services/SectionHeading";
-import { ServiceCta } from "@/components/services/ServiceCta";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { servicePath } from "@/content/company";
 import { gestionJudicial as page } from "@/content/service-pages/gestion-judicial";
@@ -43,7 +42,6 @@ export default function GestionJudicialPage() {
 
       <IndustryCards />
       <Faq items={page.faq} />
-      <ServiceCta title={page.cta.title} text={page.cta.text} />
     </>
   );
 }
