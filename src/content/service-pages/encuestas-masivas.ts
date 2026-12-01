@@ -28,7 +28,7 @@ export const encuestasMasivas = {
 
   hero: {
     // Indicado por el cliente
-    eyebrow: "Experiencia del cliente",
+    eyebrow: "Nuestros servicios",
     // TEXTO NUEVO
     title: "Encuestas masivas y medición de NPS",
     // SITIO

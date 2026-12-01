@@ -28,7 +28,7 @@ export const recuperoDeCartera = {
     title: "Recupero de cartera: cobranza masiva para empresas",
     // REFERENCIA ("Desde la gestión preventiva hasta la instancia judicial" pasó al título de la sección del ciclo)
     intro:
-      "Combinamos datos, tecnología propia y un equipo especializado para recuperar más, cuidando la relación entre nuestros clientes y sus usuarios.",
+      "Combinamos datos, tecnología propia y un equipo especializado para recuperar más, cuidando la relación con tus clientes.",
     // Sin el Vector 48 al costado de la bajada: con una bajada corta queda muy chico (indicado por el cliente)
     accentLine: false,
   },

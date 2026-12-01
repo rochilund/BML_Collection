@@ -38,7 +38,7 @@ export const contactCenter = {
     title: "Contact center tercerizado para empresas",
     // Indicado por el cliente
     intro:
-      "Tu operación, potenciada por un equipo especializado de alto rendimiento y una gestión omnicanal.",
+      "Tu operación, potenciada por expertos en negociación y canales automáticos que trabajan en conjunto.",
   },
 
   omnichannel: {
