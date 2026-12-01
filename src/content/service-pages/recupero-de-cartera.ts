@@ -70,7 +70,8 @@ export const recuperoDeCartera = {
     title: "Cuando la deuda ya está consolidada",
     // TEXTO NUEVO (versión 2)
     intro:
-      "Con el paso del tiempo, un mismo mensaje para todos pierde efecto. Por eso, en la mora tardía trabajamos sobre tres ejes.",
+      // "cuatro ejes": se sumó Gestión judicial como punto 4 (indicado por el cliente)
+      "Con el paso del tiempo, un mismo mensaje para todos pierde efecto. Por eso, en la mora tardía trabajamos sobre cuatro ejes.",
     blocks: [
       {
         // TEXTO NUEVO (basado en "Análisis de datos" de Tecnología)
@@ -102,6 +103,12 @@ export const recuperoDeCartera = {
           },
         ],
       },
+      {
+        // Movido desde la sección "Otros caminos", que se eliminó (indicado por el cliente)
+        title: "Gestión judicial",
+        text: "Cuando la vía extrajudicial se agota, un equipo propio de abogados evalúa cada caso e inicia las acciones judiciales.",
+        link: { service: "gestion-judicial" },
+      },
     ] satisfies NumberedBlock[],
   },
 
@@ -114,24 +121,6 @@ export const recuperoDeCartera = {
     text: "Cada contacto y cada acuerdo quedan registrados en nuestro CRM propio. Seguís la evolución de la cartera con reportes en tiempo real, por etapa, por segmento y por canal, y ajustamos la estrategia según los resultados.",
     // TEXTO NUEVO
     linkLabel: "Conocé nuestra tecnología",
-  },
-
-  related: {
-    // TEXTO NUEVO
-    eyebrow: "Otros caminos",
-    // TEXTO NUEVO
-    title: "Cuando la deuda necesita otra instancia",
-    // TEXTO NUEVO: frase de cada servicio relacionado (solo se muestra si su página ya existe)
-    items: [
-      {
-        slug: "contact-center",
-        text: "Cuando hace falta una conversación humana: negociadores especializados en cobranza telefónica.",
-      },
-      {
-        slug: "gestion-judicial",
-        text: "Cuando la vía extrajudicial se agota: un equipo propio de abogados evalúa e inicia las acciones judiciales.",
-      },
-    ],
   },
 
   // TEXTO NUEVO

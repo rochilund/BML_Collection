@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -9,7 +9,7 @@ import { IndustryCards } from "@/components/services/IndustryCards";
 import { NumberedBlocks } from "@/components/services/NumberedBlocks";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { StepSequence } from "@/components/services/StepSequence";
-import { servicePath, services } from "@/content/company";
+import { servicePath } from "@/content/company";
 import { recuperoDeCartera as page } from "@/content/service-pages/recupero-de-cartera";
 import { serviceSchema } from "@/lib/schema";
 
@@ -18,12 +18,6 @@ export const metadata: Metadata = {
   title: page.metaTitle,
   description: page.metaDescription,
 };
-
-// Servicios relacionados: solo los que ya tienen página publicada
-const related = page.related.items.flatMap((item) => {
-  const service = services.items.find((s) => s.slug === item.slug);
-  return service?.published ? [{ ...item, title: service.title, href: servicePath(service.slug) }] : [];
-});
 
 export default function RecuperoDeCarteraPage() {
   return (
@@ -93,37 +87,6 @@ export default function RecuperoDeCarteraPage() {
               <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
-
-          {/* Otros caminos: aparece cuando Contact Center o Gestión judicial tengan su página */}
-          {related.length > 0 && (
-            <div className="mt-20 border-t border-grafito/10 pt-16">
-              <div data-reveal>
-                <Eyebrow>{page.related.eyebrow}</Eyebrow>
-                <h2 className="mt-5 text-2xl font-medium sm:text-3xl">{page.related.title}</h2>
-              </div>
-              <ul className="mt-8 grid gap-5 md:grid-cols-2">
-                {related.map((item) => (
-                  <li key={item.slug} data-reveal>
-                    <Link
-                      href={item.href}
-                      className="group flex h-full items-start justify-between gap-6 rounded-3xl border border-grafito/10 p-7 transition-[border-color,box-shadow] hover:border-red/30 hover:shadow-xl hover:shadow-grafito/10"
-                    >
-                      <span>
-                        <span className="block text-xl font-semibold text-red">{item.title}</span>
-                        <span className="mt-2 block text-grafito-soft">{item.text}</span>
-                      </span>
-                      <ArrowUpRight
-                        size={22}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                        className="shrink-0 text-red transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </Container>
       </section>
 

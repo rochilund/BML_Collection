@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { servicePath, services } from "@/content/company";
 
 /**
@@ -15,6 +15,8 @@ export type NumberedBlock = {
   title: string;
   text: string;
   points?: BlockPoint[];
+  /** Enlace de texto debajo del bloque a la página de un servicio (solo si está publicada) */
+  link?: { service: string; anchor?: string };
 };
 
 function pointHref(link: BlockPoint["link"]) {
@@ -69,6 +71,19 @@ export function NumberedBlocks({ blocks }: { blocks: NumberedBlock[] }) {
           <div className="max-w-3xl">
             <h3 className="font-sans text-2xl font-semibold text-red">{block.title}</h3>
             <p className="mt-3 text-lg text-grafito-soft">{block.text}</p>
+            {(() => {
+              const href = pointHref(block.link);
+              const service = block.link && services.items.find((s) => s.slug === block.link?.service);
+              return href && service ? (
+                <Link
+                  href={href}
+                  className="mt-5 inline-flex items-center gap-2 font-semibold text-red underline-offset-4 hover:underline"
+                >
+                  Ver {service.title}
+                  <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+                </Link>
+              ) : null;
+            })()}
             {block.points && (
               <>
                 {/* Separador de puntos */}

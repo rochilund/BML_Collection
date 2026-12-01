@@ -36,9 +36,9 @@ export const contactCenter = {
     eyebrow: "Nuestros servicios",
     // TEXTO NUEVO (confirmado por el cliente, contiene la palabra clave)
     title: "Contact center tercerizado para empresas",
-    // TEXTO NUEVO
+    // Indicado por el cliente
     intro:
-      "Un equipo especializado en negociación y una gestión omnicanal integrada, con más de 45 años de experiencia en cobranzas.",
+      "Tu operación, potenciada por un equipo especializado de alto rendimiento y una gestión omnicanal.",
   },
 
   omnichannel: {
