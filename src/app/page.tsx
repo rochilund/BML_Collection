@@ -18,7 +18,9 @@ import { about, clients, servicePath, services, valueProposition } from "@/conte
 
 export const metadata: Metadata = {
   // Title completo (ver la regla en src/app/layout.tsx)
-  title: "Empresa de cobranzas en Argentina | BML Collection Services",
+  // Marca primero solo en Inicio (indicado por el cliente); en el resto de las páginas va al final.
+  // Texto indicado por el cliente: 76 caracteres, supera los 60 a sabiendas (Google puede cortar "y Contact Center").
+  title: "BML Collection Services | Empresa de Cobranzas en Argentina y Contact Center",
   description:
     "Soluciones integrales de gestión y recaudación adaptadas a cada empresa. Desde 1980, especialistas en cobranzas extrajudiciales y judiciales de carteras en mora.",
 };
