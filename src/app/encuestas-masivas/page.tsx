@@ -18,8 +18,7 @@ export const metadata: Metadata = {
 
 export default function EncuestasMasivasPage() {
   return (
-    // accent-orange: el naranja reemplaza al rojo como acento (otro comprador: Marketing / CX)
-    <div className="accent-orange">
+    <>
       <JsonLd
         data={serviceSchema({
           name: "Encuestas masivas",
@@ -29,8 +28,11 @@ export default function EncuestasMasivasPage() {
         })}
       />
 
+      {/* Encabezado fuera del acento naranja: la etiqueta "Nuestros servicios" va en rojo, como en los otros servicios */}
       <ServiceHero eyebrow={page.hero.eyebrow} title={page.hero.title} intro={<p>{page.hero.intro}</p>} />
 
+      {/* accent-orange: en el resto de la página el naranja reemplaza al rojo como acento (otro comprador: Marketing / CX) */}
+      <div className="accent-orange">
       {/* ---------- Cómo trabajamos: diseño, ejecución multicanal, análisis y reportes ---------- */}
       <section aria-labelledby="como-trabajamos-titulo" className="py-20 lg:py-28">
         <Container>
@@ -43,6 +45,7 @@ export default function EncuestasMasivasPage() {
 
       <IndustryCards />
       <Faq items={page.faq} />
-    </div>
+      </div>
+    </>
   );
 }

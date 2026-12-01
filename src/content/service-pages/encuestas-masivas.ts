@@ -31,9 +31,9 @@ export const encuestasMasivas = {
     eyebrow: "Nuestros servicios",
     // TEXTO NUEVO
     title: "Encuestas masivas y medición de NPS",
-    // SITIO
+    // Indicado por el cliente (mismo tiempo verbal que las otras bajadas)
     intro:
-      "Diseño, ejecución y análisis de encuestas a escala — NPS, CSAT, satisfacción, estudios de mercado y tracking post-contacto.",
+      "Impulsamos el diseño, la ejecución y el análisis de encuestas a escala — NPS, CSAT, satisfacción, estudios de mercado y tracking post-contacto.",
   },
 
   // Sección indicada por el cliente (reemplaza "Qué medimos", "Cómo lo hacemos" y "Después de la cobranza")
